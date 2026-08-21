@@ -1,24 +1,18 @@
 from fastapi import FastAPI
 
+from app.api.credentials import router as credentials_router
 
 app = FastAPI(
-    title="Pramaan",
-    version="0.1.0",
+    title="Pramaan API",
     description="Instant Transcript & Migration Verification System",
+    version="0.1.0",
 )
+
+app.include_router(credentials_router)
 
 
 @app.get("/")
-async def root():
+def root():
     return {
-        "message": "Pramaan API is running",
-        "version": "0.1.0",
-    }
-
-
-@app.get("/health")
-async def health():
-    return {
-        "status": "ok",
-        "service": "Pramaan Backend",
+        "message": "Pramaan API is running"
     }
