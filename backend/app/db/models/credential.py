@@ -4,11 +4,9 @@ from uuid import UUID, uuid4
 
 from sqlalchemy import DateTime, Enum as SQLEnum, JSON, String
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column
 
-
-class Base(DeclarativeBase):
-    pass
+from app.db.database import Base
 
 
 class CredentialType(str, Enum):
