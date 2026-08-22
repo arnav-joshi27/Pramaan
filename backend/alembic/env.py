@@ -2,11 +2,13 @@ from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import pool
-
+from app.db.models.institution import Institution
 from app.core.config import settings
 from app.db.database import Base
 from app.db.models.credential import Credential
 from app.db.models.user import User
+from app.db.models.student import Student
+
 config = context.config
 
 if config.config_file_name is not None:

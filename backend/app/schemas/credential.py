@@ -1,33 +1,26 @@
 from datetime import datetime
-from enum import Enum
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict
 
-
-class CredentialType(str, Enum):
-    TRANSCRIPT = "TRANSCRIPT"
-    DEGREE = "DEGREE"
-    MIGRATION_CERTIFICATE = "MIGRATION_CERTIFICATE"
-
-
-class CredentialStatus(str, Enum):
-    ACTIVE = "ACTIVE"
-    REVOKED = "REVOKED"
-    SUSPENDED = "SUSPENDED"
+from app.db.models.credential import CredentialStatus, CredentialType
 
 
 class CredentialCreate(BaseModel):
     student_id: UUID
     institution_id: UUID
     credential_type: CredentialType
-    credential_data: dict = Field(
-        ...,
-        description="Academic information contained in the credential",
-    )
+    credential_data: dict
+
+
+class CredentialUpdate(BaseModel):
+    status: CredentialStatus | None = None
+    credential_data: dict | None = None
 
 
 class CredentialResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: UUID
     credential_id: str
     student_id: UUID
@@ -37,7 +30,3 @@ class CredentialResponse(BaseModel):
     status: CredentialStatus
     issued_at: datetime
     created_at: datetime
-
-    model_config = {
-        "from_attributes": True
-    }
